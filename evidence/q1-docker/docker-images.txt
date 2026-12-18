@@ -1,0 +1,3 @@
+﻿IMAGE                                 ID             DISK USAGE   CONTENT SIZE   EXTRA
+rai233225/food-ordering-backend:v1    c4ba1f26ab46        373MB          122MB        
+rai233225/food-ordering-frontend:v1   9cf781329b60       73.9MB           21MB        

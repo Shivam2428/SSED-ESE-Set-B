@@ -1,0 +1,32 @@
+﻿NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-78679948fc-s57wr    1/1     Running   0          5m12s
+pod/frontend-7f864b5595-5t6gk   1/1     Running   0          5m12s
+pod/mysql-7457f87cc7-vhg89      1/1     Running   0          30s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.67.143    <none>        8080/TCP       5m12s
+service/frontend   NodePort    10.109.2.24     <none>        80:30080/TCP   5m12s
+service/mysql      ClusterIP   10.105.125.89   <none>        3306/TCP       5m13s
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           5m12s
+deployment.apps/frontend   1/1     1            1           5m12s
+deployment.apps/mysql      1/1     1            1           5m13s
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-78679948fc    1         1         1       5m12s
+replicaset.apps/frontend-7f864b5595   1         1         1       5m12s
+replicaset.apps/mysql-7457f87cc7      1         1         1       5m13s
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-909320e7-64b1-40b0-97e7-88dec0f83b56   1Gi        RWO            standard       <unset>                 5m13s
+
+NAME                         DATA   AGE
+configmap/food-config        5      5m13s
+configmap/kube-root-ca.crt   1      5m13s
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   5      5m13s
+
+NAME                                              CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   *                 80      5m12s

@@ -1,0 +1,10 @@
+﻿NAME            STATUS   ROLES           AGE     VERSION
+node/minikube   Ready    control-plane   7m55s   v1.37.0
+
+NAME                        STATUS   AGE
+namespace/default           Active   7m55s
+namespace/food-ordering     Active   5m13s
+namespace/kube-node-lease   Active   7m55s
+namespace/kube-public       Active   7m55s
+namespace/kube-system       Active   7m55s
+namespace/monitoring        Active   5m1s
