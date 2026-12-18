@@ -1,0 +1,313 @@
+Name:             backend-688c47798f-5gtzc
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 18 Dec 2026 15:21:03 +0530
+Labels:           app=backend
+                  pod-template-hash=688c47798f
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.15
+IPs:
+  IP:           10.244.0.15
+Controlled By:  ReplicaSet/backend-688c47798f
+Containers:
+  backend:
+    Container ID:   containerd://e5ca5c38c572c88407cf9a1c7274c6af270daaa7b48476755a4641df64c76a0d
+    Image:          rai233225/food-ordering-backend:v1
+    Image ID:       sha256:1b972d0d8986cce65dd4f2236ae8696131f199f4c978a72dec0bfb0dd3b73db3
+    Port:           8080/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 15:21:04 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=20s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:8080/health delay=15s timeout=3s period=5s successThreshold=1 failureThreshold=3
+    Environment:
+      SPRING_DATASOURCE_URL:       <set to the key 'SPRING_DATASOURCE_URL' of config map 'food-ordering-config'>  Optional: false
+      SPRING_DATASOURCE_USERNAME:  <set to the key 'MYSQL_USER' of config map 'food-ordering-config'>             Optional: false
+      SPRING_DATASOURCE_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'food-ordering-secret'>             Optional: false
+      APP_SIMULATED_DELAY_MS:      1500
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-cj75p (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-cj75p:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             frontend-85458fdb69-6tqr5
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 18 Dec 2026 15:10:53 +0530
+Labels:           app=frontend
+                  pod-template-hash=85458fdb69
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.11
+IPs:
+  IP:           10.244.0.11
+Controlled By:  ReplicaSet/frontend-85458fdb69
+Containers:
+  frontend:
+    Container ID:   containerd://e356202235282cab57a8691a8dbaf2734204a2596d47969bc3eb4273e76355b1
+    Image:          rai233225/food-ordering-frontend:v1
+    Image ID:       sha256:68249fc361ef1fff1deeef3be79684b663db04b87b9594835d46e3ef781cbe7f
+    Port:           80/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 15:10:55 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        50m
+      memory:     64Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-lh5qj (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-lh5qj:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             grafana-559c6c69f8-mm68z
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 18 Dec 2026 15:13:31 +0530
+Labels:           app=grafana
+                  pod-template-hash=559c6c69f8
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.13
+IPs:
+  IP:           10.244.0.13
+Controlled By:  ReplicaSet/grafana-559c6c69f8
+Containers:
+  grafana:
+    Container ID:   containerd://fa5d9ab3bdb6d86bb67acb5b7bbdc2960be06001c39bb921200b901cf22c8529
+    Image:          grafana/grafana:11.2.2
+    Image ID:       docker.io/grafana/grafana@sha256:d5133220d770aba5cb655147b619fa8770b90f41d8489a821d33b1cd34d16f89
+    Port:           3000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Fri, 18 Dec 2026 15:14:25 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     300m
+      memory:  256Mi
+    Requests:
+      cpu:     100m
+      memory:  128Mi
+    Environment:
+      GF_SECURITY_ADMIN_USER:      admin
+      GF_SECURITY_ADMIN_PASSWORD:  admin
+    Mounts:
+      /etc/grafana/provisioning/dashboards from grafana-dashboards-provider (rw)
+      /etc/grafana/provisioning/datasources from grafana-datasources (rw)
+      /var/lib/grafana/dashboards from grafana-dashboards-json (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-gj9xj (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  grafana-datasources:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      grafana-datasources
+    Optional:  false
+  grafana-dashboards-provider:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      grafana-dashboards-provider
+    Optional:  false
+  grafana-dashboards-json:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      grafana-dashboards-json
+    Optional:  false
+  kube-api-access-gj9xj:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             mysql-867677b795-q4nkh
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 18 Dec 2026 15:14:50 +0530
+Labels:           app=mysql
+                  pod-template-hash=867677b795
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.14
+IPs:
+  IP:           10.244.0.14
+Controlled By:  ReplicaSet/mysql-867677b795
+Containers:
+  mysql:
+    Container ID:   containerd://cd8a3b19e6cf07c2cd8b9ca7f6b8a46f42068ceffbd1d0b70fbacac7d038ff6e
+    Image:          mysql:8.0
+    Image ID:       docker.io/library/mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    Port:           3306/TCP (mysql)
+    Host Port:      0/TCP (mysql)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 15:14:51 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:     100m
+      memory:  256Mi
+    Environment:
+      MYSQL_DATABASE:       <set to the key 'MYSQL_DATABASE' of config map 'food-ordering-config'>   Optional: false
+      MYSQL_USER:           <set to the key 'MYSQL_USER' of config map 'food-ordering-config'>       Optional: false
+      MYSQL_PASSWORD:       <set to the key 'MYSQL_PASSWORD' in secret 'food-ordering-secret'>       Optional: false
+      MYSQL_ROOT_PASSWORD:  <set to the key 'MYSQL_ROOT_PASSWORD' in secret 'food-ordering-secret'>  Optional: false
+    Mounts:
+      /var/lib/mysql from mysql-storage (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-5xlm6 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  mysql-storage:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  mysql-pvc
+    ReadOnly:   false
+  kube-api-access-5xlm6:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             prometheus-745d9c9858-zpxfl
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 18 Dec 2026 15:13:15 +0530
+Labels:           app=prometheus
+                  pod-template-hash=745d9c9858
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.12
+IPs:
+  IP:           10.244.0.12
+Controlled By:  ReplicaSet/prometheus-745d9c9858
+Containers:
+  prometheus:
+    Container ID:  containerd://63f2e0dc34eb531d2b9c18cf505340823d673d9157f69d2284bff846722b2dbc
+    Image:         prom/prometheus:v2.54.1
+    Image ID:      docker.io/prom/prometheus@sha256:f6639335d34a77d9d9db382b92eeb7fc00934be8eae81dbc03b31cfe90411a94
+    Port:          9090/TCP
+    Host Port:     0/TCP
+    Args:
+      --config.file=/etc/prometheus/prometheus.yml
+      --storage.tsdb.path=/prometheus
+    State:          Running
+      Started:      Fri, 18 Dec 2026 15:13:48 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:        100m
+      memory:     256Mi
+    Environment:  <none>
+    Mounts:
+      /etc/prometheus from prometheus-config-volume (rw)
+      /prometheus from prometheus-storage-volume (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-dbtrz (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  prometheus-config-volume:
+    Type:      ConfigMap (a volume populated by a ConfigMap)
+    Name:      prometheus-config
+    Optional:  false
+  prometheus-storage-volume:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-dbtrz:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s

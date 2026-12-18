@@ -1,0 +1,29 @@
+=== Kubernetes Resource Details (ConfigMap, Secret metadata, Probes, Limits) ===
+apiVersion: v1
+data:
+  MYSQL_DATABASE: food
+  MYSQL_USER: food
+  SERVER_PORT: "8080"
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"MYSQL_DATABASE":"food","MYSQL_USER":"food","SERVER_PORT":"8080","SPRING_DATASOURCE_URL":"jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food?useSSL=false\u0026allowPublicKeyRetrieval=true\u0026serverTimezone=UTC"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"food-ordering-config","namespace":"food-ordering"}}
+  creationTimestamp: "2026-12-18T09:40:52Z"
+  name: food-ordering-config
+  namespace: food-ordering
+  resourceVersion: "9959"
+  uid: 27406392-5c40-4a0e-ac7e-f74782c12245
+---
+food-ordering-secret keys={"MYSQL_PASSWORD":<redacted>,"MYSQL_ROOT_PASSWORD":<redacted>}
+---
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-0990062c-fdd4-449c-852b-9981376e4362   1Gi        RWO            standard       <unset>                 31m
+---
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                SELECTOR
+backend      1/1     1            1           31m   backend      rai233225/food-ordering-backend:v1    app=backend
+frontend     1/1     1            1           31m   frontend     rai233225/food-ordering-frontend:v1   app=frontend
+mysql        1/1     1            1           31m   mysql        mysql:8.0                             app=mysql
+prometheus   1/1     1            1           28m   prometheus   prom/prometheus:v2.54.1               app=prometheus
+grafana      1/1     1            1           28m   grafana      grafana/grafana:11.2.2                app=grafana

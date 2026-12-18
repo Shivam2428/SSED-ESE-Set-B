@@ -1,0 +1,50 @@
+=== Frontend Image Digest ===
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 2187,
+         "digest": "sha256:d87473b1ec736d15918a291c53b5375cf1e9917aa7b70aa2f4055b59b26b4c56",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 837,
+         "digest": "sha256:1fdd87d9fa23cda288b0d02642ee18ab1a2f1fb8ce3ea8ca89b3008b7f94a80b",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}
+=== Backend Image Digest ===
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 2007,
+         "digest": "sha256:a94f54181fc7074a63eba43857986b93dd6461b8c1bdfcde37bdd71f9d6335c4",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 837,
+         "digest": "sha256:6e4d27665da906783948099f62ac21be8d3c0748aafd8bf94b71d4a8ab1e3a34",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}

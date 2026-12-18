@@ -1,0 +1,10 @@
+=== Git Remotes ===
+origin	https://github.com/Shivam2428/SSED-ESE-Set-B.git (fetch)
+origin	https://github.com/Shivam2428/SSED-ESE-Set-B.git (push)
+upstream	https://github.com/atindeRR/SSED-ESE-Set-B.git (fetch)
+upstream	https://github.com/atindeRR/SSED-ESE-Set-B.git (push)
+=== Git Branch ===
+feature/set-b-food-ordering-kubernetes-monitoring
+=== Upstream Open PR from Shivam2428 ===
+PR #52 (open): https://github.com/atindeRR/SSED-ESE-Set-B/pull/52
+Head: Shivam2428:feature/set-b-food-ordering-kubernetes-monitoring -> Base: atindeRR:master

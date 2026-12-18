@@ -1,0 +1,118 @@
+=== kubectl get nodes ===
+NAME       STATUS   ROLES           AGE     VERSION
+minikube   Ready    control-plane   5h13m   v1.37.0
+=== kubectl get namespaces ===
+NAME              STATUS   AGE
+bookstore         Active   5h13m
+default           Active   5h13m
+food-ordering     Active   14m
+kube-node-lease   Active   5h13m
+kube-public       Active   5h13m
+kube-system       Active   5h13m
+monitoring        Active   5h6m
+=== kubectl get all,pvc,cm,secret,ingress -n food-ordering ===
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-688c47798f-5gtzc      1/1     Running   0          4m23s
+pod/frontend-85458fdb69-6tqr5     1/1     Running   0          14m
+pod/grafana-559c6c69f8-mm68z      1/1     Running   0          11m
+pod/mysql-867677b795-q4nkh        1/1     Running   0          10m
+pod/prometheus-745d9c9858-zpxfl   1/1     Running   0          12m
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.104.63.125    <none>        8080/TCP         14m
+service/frontend     NodePort    10.101.148.166   <none>        80:31080/TCP     12m
+service/grafana      NodePort    10.96.60.126     <none>        3000:31300/TCP   11m
+service/mysql        ClusterIP   10.105.27.91     <none>        3306/TCP         14m
+service/prometheus   NodePort    10.98.131.239    <none>        9090:31090/TCP   12m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           14m
+deployment.apps/frontend     1/1     1            1           14m
+deployment.apps/grafana      1/1     1            1           11m
+deployment.apps/mysql        1/1     1            1           14m
+deployment.apps/prometheus   1/1     1            1           12m
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-688c47798f      1         1         1       4m23s
+replicaset.apps/backend-795f47684c      0         0         0       14m
+replicaset.apps/frontend-85458fdb69     1         1         1       14m
+replicaset.apps/grafana-559c6c69f8      1         1         1       11m
+replicaset.apps/mysql-867677b795        1         1         1       14m
+replicaset.apps/prometheus-745d9c9858   1         1         1       12m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-0990062c-fdd4-449c-852b-9981376e4362   1Gi        RWO            standard       <unset>                 14m
+
+NAME                                    DATA   AGE
+configmap/food-ordering-config          4      14m
+configmap/grafana-dashboards-json       1      11m
+configmap/grafana-dashboards-provider   1      11m
+configmap/grafana-datasources           1      11m
+configmap/kube-root-ca.crt              1      14m
+configmap/prometheus-config             1      12m
+
+NAME                          TYPE     DATA   AGE
+secret/food-ordering-secret   Opaque   2      14m
+
+NAME                                              CLASS    HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   <none>   *                 80      14m
+=== kubectl get events -n food-ordering ===
+LAST SEEN   TYPE      REASON                  OBJECT                             MESSAGE
+14m         Warning   FailedScheduling        pod/mysql-867677b795-fprk6         0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+14m         Normal    ExternalProvisioning    persistentvolumeclaim/mysql-pvc    Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+14m         Normal    Provisioning            persistentvolumeclaim/mysql-pvc    External provisioner is provisioning volume for claim "food-ordering/mysql-pvc"
+14m         Normal    ProvisioningSucceeded   persistentvolumeclaim/mysql-pvc    Successfully provisioned volume pvc-0990062c-fdd4-449c-852b-9981376e4362
+14m         Normal    SuccessfulCreate        replicaset/mysql-867677b795        Created pod: mysql-867677b795-fprk6
+14m         Normal    ScalingReplicaSet       deployment/mysql                   Scaled up replica set mysql-867677b795 from 0 to 1
+14m         Normal    Scheduled               pod/backend-795f47684c-fbffk       Successfully assigned food-ordering/backend-795f47684c-fbffk to minikube
+14m         Normal    SuccessfulCreate        replicaset/frontend-85458fdb69     Created pod: frontend-85458fdb69-6tqr5
+14m         Normal    Scheduled               pod/frontend-85458fdb69-6tqr5      Successfully assigned food-ordering/frontend-85458fdb69-6tqr5 to minikube
+14m         Normal    ScalingReplicaSet       deployment/backend                 Scaled up replica set backend-795f47684c from 0 to 1
+14m         Normal    ScalingReplicaSet       deployment/frontend                Scaled up replica set frontend-85458fdb69 from 0 to 1
+14m         Normal    Scheduled               pod/mysql-867677b795-fprk6         Successfully assigned food-ordering/mysql-867677b795-fprk6 to minikube
+14m         Normal    SuccessfulCreate        replicaset/backend-795f47684c      Created pod: backend-795f47684c-fbffk
+14m         Normal    Created                 pod/frontend-85458fdb69-6tqr5      Container created
+14m         Normal    Pulled                  pod/frontend-85458fdb69-6tqr5      Container image "rai233225/food-ordering-frontend:v1" already present on machine and can be accessed by the pod
+14m         Normal    Pulling                 pod/mysql-867677b795-fprk6         Pulling image "mysql:8.0"
+14m         Normal    Pulling                 pod/backend-795f47684c-fbffk       Pulling image "rai233225/food-ordering-backend:v1"
+14m         Normal    Started                 pod/frontend-85458fdb69-6tqr5      Container started
+13m         Normal    Pulled                  pod/mysql-867677b795-fprk6         Successfully pulled image "mysql:8.0" in 1m7.967s (1m7.967s including waiting). Image size: 229152189 bytes.
+13m         Normal    Started                 pod/mysql-867677b795-fprk6         Container started
+13m         Normal    Created                 pod/mysql-867677b795-fprk6         Container created
+13m         Warning   Failed                  pod/backend-795f47684c-fbffk       Failed to pull image "rai233225/food-ordering-backend:v1": rpc error: code = NotFound desc = failed to pull and unpack image "docker.io/rai233225/food-ordering-backend:v1": no match for platform in manifest: not found
+13m         Warning   Failed                  pod/backend-795f47684c-fbffk       Error: ErrImagePull
+13m         Normal    Started                 pod/backend-795f47684c-fbffk       Container started
+13m         Normal    Created                 pod/backend-795f47684c-fbffk       Container created
+13m         Normal    Pulled                  pod/backend-795f47684c-fbffk       Container image "rai233225/food-ordering-backend:v1" already present on machine and can be accessed by the pod
+13m         Warning   Unhealthy               pod/backend-795f47684c-fbffk       Readiness probe failed: Get "http://10.244.0.9:8080/health": dial tcp 10.244.0.9:8080: connect: connection refused
+12m         Normal    ScalingReplicaSet       deployment/prometheus              Scaled up replica set prometheus-745d9c9858 from 0 to 1
+12m         Normal    SuccessfulCreate        replicaset/prometheus-745d9c9858   Created pod: prometheus-745d9c9858-zpxfl
+12m         Normal    Scheduled               pod/prometheus-745d9c9858-zpxfl    Successfully assigned food-ordering/prometheus-745d9c9858-zpxfl to minikube
+12m         Normal    Pulling                 pod/prometheus-745d9c9858-zpxfl    Pulling image "prom/prometheus:v2.54.1"
+11m         Normal    Scheduled               pod/grafana-559c6c69f8-mm68z       Successfully assigned food-ordering/grafana-559c6c69f8-mm68z to minikube
+11m         Normal    SuccessfulCreate        replicaset/grafana-559c6c69f8      Created pod: grafana-559c6c69f8-mm68z
+11m         Normal    ScalingReplicaSet       deployment/grafana                 Scaled up replica set grafana-559c6c69f8 from 0 to 1
+11m         Normal    Pulling                 pod/grafana-559c6c69f8-mm68z       Pulling image "grafana/grafana:11.2.2"
+11m         Normal    Pulled                  pod/prometheus-745d9c9858-zpxfl    Successfully pulled image "prom/prometheus:v2.54.1" in 32.598s (32.598s including waiting). Image size: 102324478 bytes.
+11m         Normal    Created                 pod/prometheus-745d9c9858-zpxfl    Container created
+11m         Normal    Started                 pod/prometheus-745d9c9858-zpxfl    Container started
+11m         Normal    Started                 pod/grafana-559c6c69f8-mm68z       Container started
+11m         Normal    Created                 pod/grafana-559c6c69f8-mm68z       Container created
+11m         Normal    Pulled                  pod/grafana-559c6c69f8-mm68z       Successfully pulled image "grafana/grafana:11.2.2" in 37.089s (53.175s including waiting). Image size: 118870168 bytes.
+10m         Normal    Killing                 pod/mysql-867677b795-fprk6         Stopping container mysql
+10m         Normal    Scheduled               pod/mysql-867677b795-q4nkh         Successfully assigned food-ordering/mysql-867677b795-q4nkh to minikube
+10m         Normal    SuccessfulCreate        replicaset/mysql-867677b795        Created pod: mysql-867677b795-q4nkh
+10m         Normal    Started                 pod/mysql-867677b795-q4nkh         Container started
+10m         Normal    Created                 pod/mysql-867677b795-q4nkh         Container created
+10m         Normal    Pulled                  pod/mysql-867677b795-q4nkh         Container image "mysql:8.0" already present on machine and can be accessed by the pod
+4m23s       Normal    SuccessfulCreate        replicaset/backend-688c47798f      Created pod: backend-688c47798f-5gtzc
+4m23s       Normal    ScalingReplicaSet       deployment/backend                 Scaled up replica set backend-688c47798f from 0 to 1
+4m23s       Normal    Scheduled               pod/backend-688c47798f-5gtzc       Successfully assigned food-ordering/backend-688c47798f-5gtzc to minikube
+4m22s       Normal    Started                 pod/backend-688c47798f-5gtzc       Container started
+4m22s       Normal    Created                 pod/backend-688c47798f-5gtzc       Container created
+4m22s       Normal    Pulled                  pod/backend-688c47798f-5gtzc       Container image "rai233225/food-ordering-backend:v1" already present on machine and can be accessed by the pod
+3m52s       Warning   Unhealthy               pod/backend-688c47798f-5gtzc       Readiness probe failed: Get "http://10.244.0.15:8080/health": dial tcp 10.244.0.15:8080: connect: connection refused
+3m52s       Warning   Unhealthy               pod/backend-688c47798f-5gtzc       Liveness probe failed: Get "http://10.244.0.15:8080/health": dial tcp 10.244.0.15:8080: connect: connection refused
+3m45s       Normal    Killing                 pod/backend-795f47684c-fbffk       Stopping container backend
+3m45s       Normal    SuccessfulDelete        replicaset/backend-795f47684c      Deleted pod: backend-795f47684c-fbffk
+3m45s       Normal    ScalingReplicaSet       deployment/backend                 Scaled down replica set backend-795f47684c from 1 to 0

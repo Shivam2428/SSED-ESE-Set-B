@@ -1,0 +1,2 @@
+rai233225/food-ordering-backend:v1                                                                    251583151458        473MB          142MB        
+rai233225/food-ordering-frontend:v1                                                                   9d29e35f8227       76.2MB         21.9MB        
